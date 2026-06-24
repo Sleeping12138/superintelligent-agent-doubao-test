@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+target/
+*.class
+*.jar
+*.log
+logs/
+.env
+.idea/
+*.iml
+.vscode/

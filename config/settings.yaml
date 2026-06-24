@@ -1,0 +1,21 @@
+dodo_agent:
+  base_url: "http://localhost:8888"
+  timeout_seconds: 300
+  health_endpoint: "/actuator/health"
+  prometheus_endpoint: "/actuator/prometheus"
+  endpoints:
+    websearch: "/agent/chat/stream"
+    file_qa: "/agent/file/stream"
+    pptx: "/agent/pptx/stream"
+    deep_research: "/agent/deep/stream"
+    skills: "/agent/skills/stream"
+    stop: "/agent/stop"
+    file_upload: "/file/upload"
+    session_list: "/session/list"
+    session_detail: "/session/detail"
+    session_delete: "/session/delete"
+  auth:
+    token: ""
+logging:
+  level: "INFO"
+  file: "logs/test.log"

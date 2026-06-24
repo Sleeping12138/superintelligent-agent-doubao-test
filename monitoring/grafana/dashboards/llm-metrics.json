@@ -1,0 +1,55 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Dodo-Agent LLM Metrics",
+    "tags": ["dodo-agent", "llm"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1, "title": "LLM Request Rate", "type": "graph",
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+        "targets": [{"expr": "rate(http_server_requests_seconds_count{uri=~\"/agent/.*\"}[5m])", "legendFormat": "{{uri}}"}],
+        "yaxes": [{"format": "reqps"}]
+      },
+      {
+        "id": 2, "title": "LLM Failure Rate", "type": "graph",
+        "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+        "targets": [{"expr": "sum(rate(http_server_requests_seconds_count{uri=~\"/agent/.*\",status=~\"5..\"}[5m])) / sum(rate(http_server_requests_seconds_count{uri=~\"/agent/.*\"}[5m])) * 100", "legendFormat": "Failure Rate %"}],
+        "yaxes": [{"format": "percent"}]
+      },
+      {
+        "id": 3, "title": "First Response Time", "type": "graph",
+        "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+        "targets": [{"expr": "first_response_time", "legendFormat": "First Response (ms)"}],
+        "yaxes": [{"format": "ms"}]
+      },
+      {
+        "id": 4, "title": "Tool Call Distribution", "type": "piechart",
+        "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+        "targets": [{"expr": "tool_call_total", "legendFormat": "{{tool_name}}"}]
+      },
+      {
+        "id": 5, "title": "PPT Instance Status", "type": "graph",
+        "gridPos": {"x": 0, "y": 16, "w": 12, "h": 8},
+        "targets": [{"expr": "ppt_inst_status", "legendFormat": "{{status}}"}]
+      },
+      {
+        "id": 6, "title": "Deep Research Rounds", "type": "graph",
+        "gridPos": {"x": 12, "y": 16, "w": 12, "h": 8},
+        "targets": [{"expr": "rate(plan_execute_rounds_sum[5m]) / rate(plan_execute_rounds_count[5m])", "legendFormat": "Avg Rounds"}]
+      },
+      {
+        "id": 7, "title": "RAG Search Duration", "type": "graph",
+        "gridPos": {"x": 0, "y": 24, "w": 12, "h": 8},
+        "targets": [{"expr": "rate(rag_search_duration_seconds_sum[5m]) / rate(rag_search_duration_seconds_count[5m])", "legendFormat": "Avg Duration (s)"}],
+        "yaxes": [{"format": "s"}]
+      },
+      {
+        "id": 8, "title": "Active Tasks", "type": "graph",
+        "gridPos": {"x": 12, "y": 24, "w": 12, "h": 8},
+        "targets": [{"expr": "active_tasks", "legendFormat": "Active Tasks"}]
+      }
+    ],
+    "schemaVersion": 16
+  }
+}
